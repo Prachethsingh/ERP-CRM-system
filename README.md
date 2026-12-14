@@ -1,5 +1,7 @@
 # Mini ERP + CRM Operations Portal
 
+**Live demo:** https://mini-erp-crm-ruddy-six.vercel.app — animated 3D orbit UI, sample data in the browser, one-click demo sign-in (no backend needed for the demo; full stack runs via Docker below).
+
 A small ERP/CRM system for a wholesale/distribution company — customers, products/stock, and sales challans, with role-based access for Sales, Warehouse, and Accounts teams.
 
 ## Tech Stack
