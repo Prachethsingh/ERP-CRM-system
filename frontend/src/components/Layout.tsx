@@ -1,5 +1,6 @@
 import { Outlet, NavLink as RouterNavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { DEMO_MODE } from '../lib/demo';
 import {
   DashboardIcon,
   CustomersIcon,
@@ -104,6 +105,11 @@ export default function Layout() {
             {user?.role} Portal
           </h2>
           <div className="flex items-center gap-3">
+            {DEMO_MODE && (
+              <span className="rounded-full border-2 border-ink bg-mustard-soft px-3 py-0.5 text-xs font-semibold uppercase tracking-wide text-mustard-dark">
+                Demo data
+              </span>
+            )}
             <span className="hidden rounded-full border-2 border-ink bg-sage-soft px-3 py-0.5 text-xs font-semibold uppercase tracking-wide text-sage-dark sm:inline-block">
               {user?.role}
             </span>

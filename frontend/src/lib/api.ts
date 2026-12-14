@@ -1,3 +1,5 @@
+import { DEMO_MODE, demoRequest } from './demo';
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000';
 
 class ApiError extends Error {
@@ -11,6 +13,12 @@ class ApiError extends Error {
 }
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (DEMO_MODE) {
+    const body =
+      typeof options.body === 'string' ? JSON.parse(options.body) : undefined;
+    return demoRequest<T>(options.method || 'GET', path, body);
+  }
+
   const token = localStorage.getItem('token');
 
   const res = await fetch(`${BASE_URL}/api${path}`, {

@@ -2,6 +2,7 @@ import { useState, FormEvent, lazy, Suspense } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ApiError } from '../lib/api';
+import { DEMO_MODE } from '../lib/demo';
 const OrbitScene = lazy(() => import('../components/OrbitScene'));
 import { BrandMark } from '../components/Layout';
 
@@ -14,8 +15,8 @@ const LEGEND = [
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_MODE ? 'admin@test.com' : '');
+  const [password, setPassword] = useState(DEMO_MODE ? 'Password123!' : '');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -129,15 +130,24 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 space-y-1.5 rounded-xl border border-line bg-paper px-3.5 py-3 text-xs leading-relaxed text-ink-soft">
-            <p className="font-semibold text-ink">Seeded test accounts</p>
-            <p>
-              Password: <span className="font-mono">Password123!</span>
-            </p>
-            <p className="font-mono text-[11px]">
-              admin@test.com · sales@test.com · warehouse@test.com · accounts@test.com
-            </p>
-          </div>
+          {DEMO_MODE ? (
+            <div className="mt-6 rounded-xl border-2 border-mustard bg-mustard-soft px-3.5 py-3 text-center text-sm font-medium text-mustard-dark">
+              Live demo — sample data, click Sign in.
+              <span className="mt-0.5 block text-xs font-normal">
+                Everything runs in your browser; changes reset on reload.
+              </span>
+            </div>
+          ) : (
+            <div className="mt-6 space-y-1.5 rounded-xl border border-line bg-paper px-3.5 py-3 text-xs leading-relaxed text-ink-soft">
+              <p className="font-semibold text-ink">Seeded test accounts</p>
+              <p>
+                Password: <span className="font-mono">Password123!</span>
+              </p>
+              <p className="font-mono text-[11px]">
+                admin@test.com · sales@test.com · warehouse@test.com · accounts@test.com
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>
