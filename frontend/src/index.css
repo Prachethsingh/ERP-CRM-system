@@ -2,6 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply bg-gray-100 text-gray-900;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image: radial-gradient(#dccfa9 1px, transparent 1.1px);
+    background-size: 22px 22px;
+  }
+
+  ::selection {
+    background: #dde3cb;
+    color: #2b2620;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #efe3c6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9b98d;
+    border: 2px solid #efe3c6;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #67784f;
+  }
+}
+
+@layer components {
+  /* Cream card with ink border + hard offset shadow */
+  .card {
+    @apply rounded-2xl border-2 border-ink bg-card shadow-hard;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-hard-lg;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-sage px-4 py-2 font-medium text-white shadow-hard-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-sage-dark hover:shadow-[5px_5px_0_#2b2620] active:translate-y-[2px] active:shadow-[1px_1px_0_#2b2620] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-terra {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-terra px-4 py-2 font-medium text-white shadow-hard-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-terra-dark hover:shadow-[5px_5px_0_#2b2620] active:translate-y-[2px] active:shadow-[1px_1px_0_#2b2620] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink bg-card px-4 py-2 font-medium text-ink shadow-hard-sm transition-all duration-150 hover:-translate-y-[1px] hover:bg-paper-deep hover:shadow-[5px_5px_0_#2b2620] active:translate-y-[2px] active:shadow-[1px_1px_0_#2b2620] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  .input {
+    @apply rounded-xl border-2 border-ink/60 bg-[#fffefa] px-3 py-2 text-ink outline-none transition-all duration-150 placeholder:text-ink-faint hover:border-ink focus:border-sage focus:shadow-[3px_3px_0_#67784f];
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium text-ink-soft;
+  }
+
+  .link-action {
+    @apply font-medium underline-offset-2 transition-colors hover:underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
