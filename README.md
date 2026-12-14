@@ -1,14 +1,40 @@
 # Mini ERP + CRM Operations Portal
 
-**Live demo:** https://mini-erp-crm-ruddy-six.vercel.app — animated 3D orbit UI, sample data in the browser, one-click demo sign-in (no backend needed for the demo; full stack runs via Docker below).
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mini--erp--crm--ruddy--six.vercel.app-emerald?style=for-the-badge&logo=vercel)](https://mini-erp-crm-ruddy-six.vercel.app)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Prachethsingh%2FERP--CRM--system-blue?style=for-the-badge&logo=github)](https://github.com/Prachethsingh/ERP-CRM-system)
+[![React](https://img.shields.io/badge/React-TypeScript-61dafb?style=for-the-badge&logo=react)](https://react.dev/)
+[![Three.js](https://img.shields.io/badge/Three.js-3D%20UI-000000?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 
 A small ERP/CRM system for a wholesale/distribution company — customers, products/stock, and sales challans, with role-based access for Sales, Warehouse, and Accounts teams.
+
+![Dashboard with animated 3D orbit scene](docs/images/dashboard.jpg)
+
+![Login page with 3D orbit backdrop](docs/images/login.jpg)
 
 ## Tech Stack
 
 - **Backend:** Node.js, TypeScript, Express, Prisma ORM, PostgreSQL, JWT auth, Zod validation
-- **Frontend:** React, TypeScript, Tailwind CSS, React Router, Vite
-- **Deployment:** Neon (Postgres), Railway (backend), Vercel (frontend) — all free tiers. Docker Compose included for any VPS/AWS deployment.
+- **Frontend:** React, TypeScript, Tailwind CSS, React Router, Vite, Three.js (animated 3D orbit scene)
+- **Design:** Warm paper system — cream, sage, terracotta, mustard; ink borders, hard offset shadows, Fraunces + Public Sans. No glassmorphism, no gradients.
+- **Deployment:** Live demo on Vercel (demo mode, see below). Full-stack free-tier path: Neon (Postgres), Railway (backend), Vercel (frontend). Docker Compose included for any VPS/AWS deployment.
+
+## Interface
+
+- **3D orbit scene (Three.js)** — the business as a small solar system: a stack of warehouse crates at the centre, customers/products/challans orbiting on tilted rings with parcels drifting along the paths, ink threads tying nodes to the hub, dust motes, mouse parallax. Full-screen behind the login, hero band on the Dashboard. Pauses when the tab is hidden and respects `prefers-reduced-motion`.
+- **Animation layer** — staggered entrances, animated count-up dashboard stats, hover lift/tilt, button press physics, table row stagger, modal pop-in, mobile top bar + horizontal nav.
+
+## Live Demo (no backend needed)
+
+**https://mini-erp-crm-ruddy-six.vercel.app** — credentials prefilled, click Sign in. Sample data runs entirely in the browser; changes reset on reload.
+
+Demo mode is built into the frontend: with `VITE_DEMO_MODE=true`, the API layer answers from a seeded in-memory store (8 customers, 8 products, 7 challans; dashboard stats derived from the store so they always agree). Mutations really mutate — confirming a challan decrements stock, cancelling restocks. Run it locally:
+
+```bash
+cd frontend
+VITE_DEMO_MODE=true npm run dev
+```
+
+The Vercel deployment uses root directory `frontend` with `VITE_DEMO_MODE=true` and auto-deploys from `main`.
 
 ## Modules
 
@@ -90,9 +116,12 @@ CORS_ORIGIN="http://localhost:5173"
 **frontend/.env**
 ```
 VITE_API_BASE_URL=http://localhost:3000
+# VITE_DEMO_MODE=true   # standalone demo with seeded in-browser data (used by the Vercel live demo)
 ```
 
 ## Deployment (Free-Tier Path)
+
+> The current live demo (https://mini-erp-crm-ruddy-six.vercel.app) is frontend-only: Vercel project with root directory `frontend` and `VITE_DEMO_MODE=true`, auto-deploying from `main`. The steps below deploy the full stack with a real backend and database.
 
 1. **Database — Neon**
    - Create a project at https://neon.tech, copy the connection string (append `?sslmode=require`).
